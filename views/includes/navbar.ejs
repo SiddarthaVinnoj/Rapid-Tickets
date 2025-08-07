@@ -1,0 +1,29 @@
+<nav class="navbar bg-body-white sticky-top">
+  <a href="/index">
+  <div class="logo">
+  <p>RapidTickets</p>
+  <img src="https://www.freeiconspng.com/thumbs/hd-tickets/download-ticket-ticket-free-entertainment-icon-orange-ticket-design-0.png" alt=" ">
+  </div>
+  </a>
+    <form class="d-flex" role="search" action="/search" method="GET">
+  <div class="input-group">
+    <span class="input-group-text">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </span>
+    <input type="text" class="form-control" name="q" placeholder="Search for Movies, Shows, Concerts and more" aria-label="Search" required>
+  </div>
+  <button class="btn btn-outline-success" type="submit">Search</button>
+</form>
+
+    <div class="buttons">
+      <a href="/mybookings" class="btn btn-primary">My Bookings</a>
+
+  <% if(!currUser) { %>
+  <a class="nav-link" href="/signup"><button class="btn btn-primary">Sign up</button></a>
+  <a class="nav-link" href="/login"><button class="btn btn-primary">Log In</button></a>
+<% } else { %>
+  <span class="nav-link">Hello, <%= currUser.username %></span>
+  <a class="nav-link" href="/logout"><button class="btn btn-primary">Log out</button></a>
+<% } %>
+    </div>
+</nav>
